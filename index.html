@@ -43,20 +43,29 @@
   h1 { font-size:clamp(27px,7vw,35px);letter-spacing:1.3px;margin:12px 0 8px;font-weight:900; }
   .titleGlow { color:var(--pageText);text-shadow:0 0 18px var(--glow);transition:text-shadow 1s; }
   .sub { color:var(--mutedText);font-size:14px;margin:0 0 26px; }
-  .member-panel { margin:0 0 18px;padding:16px 14px 14px;border-radius:18px;background:linear-gradient(135deg,rgba(18,155,87,.17),rgba(7,20,26,.72));border:1px solid rgba(47,233,133,.48);box-shadow:0 0 24px rgba(39,220,125,.10),inset 0 0 18px rgba(39,220,125,.04); }
+  .member-panel {
+    margin:0 0 18px;padding:16px 14px 14px;border-radius:18px;
+    background:linear-gradient(135deg,rgba(18,155,87,.17),rgba(7,20,26,.72));
+    border:1px solid rgba(47,233,133,.48);
+    box-shadow:0 0 24px rgba(39,220,125,.10),inset 0 0 18px rgba(39,220,125,.04);
+  }
   .member-live { display:flex;align-items:center;justify-content:center;gap:8px;color:var(--pageText);font-size:10px;font-weight:900;letter-spacing:1.5px; }
   .member-pulse { width:7px;height:7px;border-radius:50%;background:#2fe985;box-shadow:0 0 10px #2fe985;animation:pulseGreen 1.5s ease-in-out infinite; }
   .member-count { margin-top:8px;color:var(--pageText);font-size:30px;line-height:1.15;font-weight:900;letter-spacing:1px;text-shadow:0 0 18px rgba(47,233,133,.28); }
   .member-caption { margin-top:3px;color:#8df7b7;font-size:12px;font-weight:750; }
   .member-note { margin-top:9px;color:var(--softText);font-size:10px;line-height:1.4; }
   @keyframes pulseGreen { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(.78);opacity:.65} }
-  .verify { display:flex;align-items:center;gap:12px;text-align:left;padding:15px 14px;border-radius:15px;background:#070b16aa;border:1px solid #ffffff20;margin:0 0 15px;cursor:pointer;user-select:none; }
+  .verify { display:flex;align-items:center;gap:12px;text-align:left;padding:15px 14px;border-radius:15px;
+    background:#070b16aa;border:1px solid #ffffff20;margin:0 0 15px;cursor:pointer;user-select:none; }
   .verify input { appearance:none;flex:0 0 23px;width:23px;height:23px;margin:0;border:2px solid #7e8ba4;border-radius:6px;background:#0b1222;display:grid;place-content:center;cursor:pointer; }
   .verify input:checked { background:var(--accent);border-color:var(--accent);box-shadow:0 0 13px var(--glow); }
   .verify input:checked:after { content:"✓";font-size:17px;font-weight:900;color:white;line-height:1; }
   .verify strong { display:block;font-size:14px; }
   .verify small { display:block;color:var(--mutedText);font-size:11px;margin-top:3px; }
-  .join { display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border-radius:15px;border:1px solid color-mix(in srgb,var(--accent) 75%,#fff);font-size:14px;font-weight:900;letter-spacing:1.1px;color:var(--pageText);text-decoration:none;background:linear-gradient(100deg,var(--accent),var(--accent2));box-shadow:0 8px 25px var(--glow);transition:opacity .25s,filter .25s,transform .25s,background 1s,box-shadow 1s; }
+  .join { display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border-radius:15px;
+    border:1px solid color-mix(in srgb,var(--accent) 75%,#fff);font-size:14px;font-weight:900;letter-spacing:1.1px;
+    color:var(--pageText);text-decoration:none;background:linear-gradient(100deg,var(--accent),var(--accent2));box-shadow:0 8px 25px var(--glow);
+    transition:opacity .25s,filter .25s,transform .25s,background 1s,box-shadow 1s; }
   .join.locked { opacity:.38;filter:grayscale(.55);pointer-events:none;box-shadow:none; }
   .join:not(.locked):hover { transform:translateY(-2px);filter:brightness(1.1); }
   .hint { min-height:17px;margin:12px 0 0;color:var(--mutedText);font-size:11px; }
@@ -66,7 +75,10 @@
   .dot { width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c);opacity:.4; }
   .dot.active { opacity:1;transform:scale(1.25); }
   @media (prefers-reduced-motion:reduce) { *,*:before {animation:none!important;transition:none!important;} }
-  .privacy-consent { position:fixed;z-index:9999;left:16px;right:16px;bottom:16px;margin:auto;max-width:680px;padding:14px 16px;border:1px solid #ffffff35;border-radius:14px;background:#101522f2;color:#f7f8fc;box-shadow:0 12px 40px #0009;text-align:left;font-size:12px;line-height:1.5;backdrop-filter:blur(12px); }
+
+  .privacy-consent { position:fixed;z-index:9999;left:16px;right:16px;bottom:16px;margin:auto;max-width:680px;
+    padding:14px 16px;border:1px solid #ffffff35;border-radius:14px;background:#101522f2;color:#f7f8fc;
+    box-shadow:0 12px 40px #0009;text-align:left;font-size:12px;line-height:1.5;backdrop-filter:blur(12px); }
   .privacy-consent[hidden] { display:none!important; }
   .privacy-consent:not([hidden]) { display:block; }
   .privacy-consent p { margin:0 0 10px;color:#e7eaf2; }
@@ -78,7 +90,12 @@
   @media (max-width:480px) { .privacy-consent {left:10px;right:10px;bottom:10px;padding:12px;} .privacy-actions button {flex:1;} }
   .privacy-settings-button { margin-top:10px;padding:6px 10px;border:1px solid #ffffff45;border-radius:8px;background:#ffffff12;color:var(--mutedText);font:inherit;font-size:10px;cursor:pointer; }
   .privacy-settings-floating { position:fixed;z-index:9998;right:16px;bottom:16px;padding:10px 13px;border:1px solid #ffffff66;border-radius:999px;background:#101522f2;color:#fff;font:700 12px Inter,system-ui,sans-serif;box-shadow:0 6px 24px #0009;cursor:pointer; }
+
 </style>
+
+
+
+
 <!-- Meta Pixel is loaded only after optional tracking consent. -->
 <script>
   window.loadCandyMetaPixel = function () {
@@ -95,21 +112,41 @@
     fbq('track', 'PageView');
   };
 </script>
+
 </head>
 <body>
 <main class="card">
-  <div class="logo"><img src="data:image/jpeg;base64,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" alt="SURESHOOT BY CANDY logo"></div>
+  <div class="logo"><img src="data:image/jpeg;base64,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" alt="SURESHOOT BY CANDY logo"></div>
   <div class="eyebrow"><span class="online"></span>Official Community</div>
   <h1 class="titleGlow">SURESHOOT BY CANDY</h1>
   <p class="sub">Join the community on Telegram</p>
-  <a class="join" id="joinBtn" href="https://t.me/+rNPglvGsx605N2E1" aria-disabled="false" data-invite-ready="true" target="_blank" rel="noopener noreferrer"><span>✈</span><span>JOIN CHANNEL</span><span aria-hidden="true">→</span></a>
+
+  <a class="join" id="joinBtn" href="https://t.me/+rNPglvGsx605N2E1" aria-disabled="false" data-invite-ready="true" target="_blank" rel="noopener noreferrer">
+    <span>✈</span><span>JOIN CHANNEL</span><span aria-hidden="true">→</span>
+  </a>
   <p class="hint" id="hint" aria-live="polite">Tap JOIN CHANNEL when you are ready to open Telegram.</p>
-  <div class="palette" aria-hidden="true"><span class="dot active" style="--c:#ff3b55"></span><span class="dot" style="--c:#27df85"></span><span class="dot" style="--c:#27a8ff"></span><span class="dot" style="--c:#b66bff"></span></div>
+  <div class="palette" aria-hidden="true">
+    <span class="dot active" style="--c:#ff3b55"></span>
+    <span class="dot" style="--c:#27df85"></span>
+    <span class="dot" style="--c:#27a8ff"></span>
+    <span class="dot" style="--c:#b66bff"></span>
+  </div>
   <div class="footer">🔒 <b>Official community link</b><br>Secure link • Opens Telegram<br><button class="privacy-settings-button" id="privacySettings" type="button">Privacy choices</button></div>
 </main>
+
 <button class="privacy-settings-floating" id="privacySettingsFloating" type="button">Privacy settings</button>
-<section class="privacy-consent" id="privacyConsent" role="dialog" aria-label="Privacy and tracking choices" aria-live="polite" hidden><p><strong>Privacy choices:</strong> Essential site functions and short-lived click diagnostics run to operate this page. With your permission, Meta Pixel will measure page visits and ad performance. Choose Accept to enable Meta Pixel or Reject to keep it off.</p><div class="privacy-actions"><button class="privacy-accept" id="acceptTracking" type="button">Accept optional tracking</button><button class="privacy-reject" id="rejectTracking" type="button">Reject optional tracking</button></div></section>
+
+<section class="privacy-consent" id="privacyConsent" role="dialog" aria-label="Privacy and tracking choices" aria-live="polite" hidden>
+  <p><strong>Privacy choices:</strong> Essential site functions and short-lived click diagnostics run to operate this page. With your permission, Meta Pixel will measure page visits and ad performance. Choose Accept to enable Meta Pixel or Reject to keep it off.</p>
+  <div class="privacy-actions">
+    <button class="privacy-accept" id="acceptTracking" type="button">Accept optional tracking</button>
+    <button class="privacy-reject" id="rejectTracking" type="button">Reject optional tracking</button>
+  </div>
+</section>
+
 <script>
+
+  // Meta Pixel is disabled until the visitor makes an explicit choice.
   const consentPanel = document.getElementById('privacyConsent');
   const consentKey = 'candy_meta_consent_v1';
   let uniqueInvitePromise = null;
@@ -117,38 +154,141 @@
     window.candyMetaConsent = choice;
     try { localStorage.setItem(consentKey, choice); } catch (_) {}
     consentPanel.hidden = true;
-    if (choice === 'accepted' && window.loadCandyMetaPixel) { window.loadCandyMetaPixel(); uniqueInvitePromise = null; prepareUniqueTelegramInviteAfterPixel(); }
-    else { uniqueInvitePromise = null; prepareUniqueTelegramInvite(); }
-    if (choice === 'rejected') ['_fbp', '_fbc'].forEach((name) => { document.cookie = name + '=; Max-Age=0; path=/; SameSite=Lax'; });
+    if (choice === 'accepted' && window.loadCandyMetaPixel) {
+      window.loadCandyMetaPixel();
+      uniqueInvitePromise = null;
+      prepareUniqueTelegramInviteAfterPixel();
+    } else {
+      uniqueInvitePromise = null;
+      prepareUniqueTelegramInvite();
+    }
+    if (choice === 'rejected') {
+      ['_fbp', '_fbc'].forEach((name) => {
+        document.cookie = name + '=; Max-Age=0; path=/; SameSite=Lax';
+      });
+    }
   }
   let savedConsent = null;
   try { savedConsent = localStorage.getItem(consentKey); } catch (_) {}
   window.candyMetaConsent = savedConsent === 'accepted' ? 'accepted' : (savedConsent === 'rejected' ? 'rejected' : null);
-  if (savedConsent === 'accepted') { window.loadCandyMetaPixel(); prepareUniqueTelegramInviteAfterPixel(); }
-  else if (savedConsent === 'rejected') { consentPanel.hidden = true; prepareUniqueTelegramInvite(); }
-  else consentPanel.hidden = false;
+  if (savedConsent === 'accepted') {
+    window.loadCandyMetaPixel();
+    prepareUniqueTelegramInviteAfterPixel();
+  } else if (savedConsent === 'rejected') {
+    consentPanel.hidden = true;
+    prepareUniqueTelegramInvite();
+  } else {
+    consentPanel.hidden = false;
+  }
   document.getElementById('acceptTracking').addEventListener('click', () => setTrackingConsent('accepted'));
   document.getElementById('rejectTracking').addEventListener('click', () => setTrackingConsent('rejected'));
   document.getElementById('privacySettings').addEventListener('click', () => { consentPanel.hidden = false; });
   document.getElementById('privacySettingsFloating').addEventListener('click', () => { consentPanel.hidden = false; });
+
   const colors = [
-    {a:'#ff3b55',b:'#ff7a45',glow:'rgba(255,59,85,.32)',bg:['#170610','#35101f','#080d1b'],tint:'rgba(255,59,85,.13)',text:'#fff0f3',muted:'#ffd0d9',soft:'#e5a9b5'},
-    {a:'#20d978',b:'#8de34f',glow:'rgba(32,217,120,.30)',bg:['#04180f','#103522','#06130e'],tint:'rgba(32,217,120,.13)',text:'#edfff4',muted:'#baf5d0',soft:'#91d7ae'},
-    {a:'#258bff',b:'#27e0e7',glow:'rgba(37,139,255,.32)',bg:['#041126','#102b50','#06101d'],tint:'rgba(37,139,255,.14)',text:'#eff8ff',muted:'#c6e5ff',soft:'#9bc8ed'},
-    {a:'#a855f7',b:'#f05bb5',glow:'rgba(168,85,247,.32)',bg:['#180725','#351044','#10091c'],tint:'rgba(168,85,247,.14)',text:'#fff2ff',muted:'#efcfff',soft:'#d5a9e8'}
+    {a:'#ff3b55', b:'#ff7a45', glow:'rgba(255,59,85,.32)', bg:['#170610','#35101f','#080d1b'], tint:'rgba(255,59,85,.13)', text:'#fff0f3', muted:'#ffd0d9', soft:'#e5a9b5'},
+    {a:'#20d978', b:'#8de34f', glow:'rgba(32,217,120,.30)', bg:['#04180f','#103522','#06130e'], tint:'rgba(32,217,120,.13)', text:'#edfff4', muted:'#baf5d0', soft:'#91d7ae'},
+    {a:'#258bff', b:'#27e0e7', glow:'rgba(37,139,255,.32)', bg:['#041126','#102b50','#06101d'], tint:'rgba(37,139,255,.14)', text:'#eff8ff', muted:'#c6e5ff', soft:'#9bc8ed'},
+    {a:'#a855f7', b:'#f05bb5', glow:'rgba(168,85,247,.32)', bg:['#180725','#351044','#10091c'], tint:'rgba(168,85,247,.14)', text:'#fff2ff', muted:'#efcfff', soft:'#d5a9e8'},
   ];
-  let colorIndex=0; const dots=[...document.querySelectorAll('.dot')];
-  function setColors(index) { const c=colors[index],root=document.documentElement; root.style.setProperty('--accent',c.a);root.style.setProperty('--accent2',c.b);root.style.setProperty('--glow',c.glow);root.style.setProperty('--bg1',c.bg[0]);root.style.setProperty('--bg2',c.bg[1]);root.style.setProperty('--bg3',c.bg[2]);root.style.setProperty('--cardTint',c.tint);root.style.setProperty('--pageText',c.text);root.style.setProperty('--mutedText',c.muted);root.style.setProperty('--softText',c.soft);dots.forEach((dot,i)=>dot.classList.toggle('active',i===index)); }
-  setColors(0); setInterval(()=>{colorIndex=(colorIndex+1)%colors.length;setColors(colorIndex);},3000);
-  function readCookie(name) { const part=document.cookie.split('; ').find(x=>x.startsWith(name+'='));return part?decodeURIComponent(part.slice(name.length+1)):''; }
-  async function prepareUniqueTelegramInviteAfterPixel() { const started=Date.now();while(Date.now()-started<2500&&!readCookie('_fbp')&&!readCookie('_fbc')) await new Promise(resolve=>setTimeout(resolve,250));return prepareUniqueTelegramInvite(); }
-  function prepareUniqueTelegramInvite() {
-    if(uniqueInvitePromise)return uniqueInvitePromise;
-    uniqueInvitePromise=fetch('/api/telegram-invite',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({consent:window.candyMetaConsent==='accepted',fbp:window.candyMetaConsent==='accepted'?readCookie('_fbp'):'',fbc:window.candyMetaConsent==='accepted'?readCookie('_fbc'):''})}).then(async response=>{const data=await response.json().catch(()=>({}));if(!response.ok||!data.ok||!data.invite_link)throw new Error('Invite link unavailable');const joinButton=document.getElementById('joinBtn');joinButton.href=data.invite_link;joinButton.dataset.inviteReady='true';joinButton.setAttribute('aria-disabled','false');document.getElementById('hint').textContent='Request link ready. Tap JOIN CHANNEL to request access.';return true;}).catch(()=>{uniqueInvitePromise=null;const joinButton=document.getElementById('joinBtn');joinButton.href='https://t.me/+rNPglvGsx605N2E1';joinButton.dataset.inviteReady='true';joinButton.setAttribute('aria-disabled','false');document.getElementById('hint').textContent='Backup Telegram request link ready. Tap JOIN CHANNEL to continue.';return false;});return uniqueInvitePromise;
+  let colorIndex = 0;
+  const dots = [...document.querySelectorAll('.dot')];
+  function setColors(index) {
+    const c = colors[index];
+    const root = document.documentElement;
+    root.style.setProperty('--accent', c.a);
+    root.style.setProperty('--accent2', c.b);
+    root.style.setProperty('--glow', c.glow);
+    root.style.setProperty('--bg1', c.bg[0]);
+    root.style.setProperty('--bg2', c.bg[1]);
+    root.style.setProperty('--bg3', c.bg[2]);
+    root.style.setProperty('--cardTint', c.tint);
+    root.style.setProperty('--pageText', c.text);
+    root.style.setProperty('--mutedText', c.muted);
+    root.style.setProperty('--softText', c.soft);
+    dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
   }
-  document.getElementById('hint').textContent='Choose your privacy option to prepare a request link, or open Telegram using the button.';
-  const button=document.getElementById('joinBtn');let lastJoinAttempt=0;
-  button.addEventListener('click',event=>{if(!event.isTrusted){event.preventDefault();return;}if(Date.now()-lastJoinAttempt<1500){event.preventDefault();return;}lastJoinAttempt=Date.now();try{fetch('/api/traffic',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({webdriver:navigator.webdriver===true}),keepalive:true}).catch(()=>{});}catch(_){}});
+  setColors(0);
+  const themeTimer = setInterval(() => {
+    colorIndex = (colorIndex + 1) % colors.length;
+    setColors(colorIndex);
+  }, 3000);
+
+  // Create a request-to-join Telegram invite; Meta attribution is attached only with consent.
+  function readCookie(name) {
+    const part = document.cookie.split('; ').find((x) => x.startsWith(name + '='));
+    return part ? decodeURIComponent(part.slice(name.length + 1)) : '';
+  }
+  async function prepareUniqueTelegramInviteAfterPixel() {
+    // Give Meta Pixel time to write its browser attribution cookies after consent.
+    const started = Date.now();
+    while (Date.now() - started < 2500 && !readCookie('_fbp') && !readCookie('_fbc')) {
+      await new Promise((resolve) => setTimeout(resolve, 250));
+    }
+    return prepareUniqueTelegramInvite();
+  }
+  function prepareUniqueTelegramInvite() {
+    if (uniqueInvitePromise) return uniqueInvitePromise;
+    uniqueInvitePromise = fetch('/api/telegram-invite', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        consent: window.candyMetaConsent === 'accepted',
+        fbp: window.candyMetaConsent === 'accepted' ? readCookie('_fbp') : '',
+        fbc: window.candyMetaConsent === 'accepted' ? readCookie('_fbc') : ''
+      })
+    }).then(async (response) => {
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data.ok || !data.invite_link) throw new Error('Invite link unavailable');
+      const joinButton = document.getElementById('joinBtn');
+      joinButton.href = data.invite_link;
+      joinButton.dataset.inviteReady = 'true';
+      joinButton.setAttribute('aria-disabled', 'false');
+      document.getElementById('hint').textContent = 'Request link ready. Tap JOIN CHANNEL to request access.';
+      return true;
+    }).catch(() => {
+      uniqueInvitePromise = null;
+      // Keep the join button usable if the per-visitor invite API is temporarily unavailable.
+      const joinButton = document.getElementById('joinBtn');
+      joinButton.href = 'https://t.me/+rNPglvGsx605N2E1';
+      joinButton.dataset.inviteReady = 'true';
+      joinButton.setAttribute('aria-disabled', 'false');
+      document.getElementById('hint').textContent = 'Backup Telegram request link ready. Tap JOIN CHANNEL to continue.';
+      return false;
+    });
+    return uniqueInvitePromise;
+  }
+
+  // The public fallback link remains usable while the visitor chooses privacy settings.
+  document.getElementById('hint').textContent = 'Choose your privacy option to prepare a request link, or open Telegram using the button.';
+
+  const button = document.getElementById('joinBtn');
+  let lastJoinAttempt = 0;
+  button.addEventListener('click', (event) => {
+    // Ignore script-generated clicks; keep genuine visitor clicks immediate.
+    if (!event.isTrusted) {
+      event.preventDefault();
+      return;
+    }
+    // The button always has a working Telegram fallback; the API may replace it with a unique link.
+    // Stop accidental rapid repeat taps without delaying the first Telegram open.
+    const now = Date.now();
+    if (now - lastJoinAttempt < 1500) {
+      event.preventDefault();
+      return;
+    }
+    lastJoinAttempt = now;
+    // Diagnostic only: never block Telegram navigation or send a Meta conversion.
+    try {
+      fetch('/api/traffic', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ webdriver: navigator.webdriver === true }),
+        keepalive: true
+      }).catch(() => {});
+    } catch (_) {}
+  });
 </script>
+
 </body>
 </html>
