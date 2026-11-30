@@ -31,8 +31,8 @@
     width:112px;height:112px;margin:0 auto 18px;border-radius:50%;overflow:hidden;
     display:grid;place-items:center;
     background:radial-gradient(circle at 35% 25%,#fff4b0 0%,#ffd84d 38%,#b87500 78%,#fff0a3 100%);
-    border:3px solid #ffd84d;box-shadow:0 0 0 3px rgba(255,215,70,.24),0 0 30px rgba(255,190,35,.65);
-    transition:background 1s,border-color 1s;
+    border:3px solid var(--logoRing,#ffd84d);box-shadow:0 0 0 3px var(--logoHalo,rgba(255,215,70,.24)),0 0 30px var(--logoGlow,rgba(255,190,35,.65));
+    transition:background 1s,border-color 1s,box-shadow 1s;
   }
   .logo img { width:100%;height:100%;object-fit:cover;object-position:center;border-radius:inherit;display:block; }
   .online { display:inline-block;width:8px;height:8px;border-radius:50%;background:#36e78b;box-shadow:0 0 12px #36e78b;margin-right:7px; }
@@ -231,6 +231,15 @@
     root.style.setProperty('--pageText', c.text);
     root.style.setProperty('--mutedText', c.muted);
     root.style.setProperty('--softText', c.soft);
+    const logoColors = [
+      {ring:'#ffd84d',halo:'rgba(255,216,77,.28)',glow:'rgba(255,190,35,.65)'},
+      {ring:'#62f5a5',halo:'rgba(98,245,165,.30)',glow:'rgba(39,220,125,.65)'},
+      {ring:'#65c5ff',halo:'rgba(101,197,255,.30)',glow:'rgba(37,139,255,.65)'},
+      {ring:'#d5a0ff',halo:'rgba(213,160,255,.30)',glow:'rgba(168,85,247,.65)'}
+    ][index];
+    root.style.setProperty('--logoRing', logoColors.ring);
+    root.style.setProperty('--logoHalo', logoColors.halo);
+    root.style.setProperty('--logoGlow', logoColors.glow);
     dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
   }
   setColors(0);
