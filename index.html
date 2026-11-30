@@ -226,7 +226,10 @@
     dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
   }
   setColors(0);
-  // Keep the reference design's pink theme steady; no automatic color cycling.
+    const themeTimer = setInterval(() => {
+    colorIndex = (colorIndex + 1) % colors.length;
+    setColors(colorIndex);
+  }, 3000);
 
   // Create a request-to-join Telegram invite; Meta attribution is attached only with consent.
   function readCookie(name) {
