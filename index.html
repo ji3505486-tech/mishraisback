@@ -167,7 +167,7 @@
   document.getElementById('privacySettingsFloating').addEventListener('click', () => { consentPanel.hidden = false; });
 
   const colors = [
-    {a:'#ff3b55', b:'#ff7a45', glow:'rgba(255,59,85,.32)', bg:['#170610','#35101f','#080d1b'], tint:'rgba(255,59,85,.13)', text:'#fff0f3', muted:'#ffd0d9', soft:'#e5a9b5'},
+    {a:'#f04491', b:'#ff75b7', glow:'rgba(240,68,145,.22)', bg:['#fff7fb','#fff0f6','#fffafd'], tint:'rgba(255,255,255,.82)', text:'#21131c', muted:'#75616e', soft:'#9a8491'},
     {a:'#20d978', b:'#8de34f', glow:'rgba(32,217,120,.30)', bg:['#04180f','#103522','#06130e'], tint:'rgba(32,217,120,.13)', text:'#edfff4', muted:'#baf5d0', soft:'#91d7ae'},
     {a:'#258bff', b:'#27e0e7', glow:'rgba(37,139,255,.32)', bg:['#041126','#102b50','#06101d'], tint:'rgba(37,139,255,.14)', text:'#eff8ff', muted:'#c6e5ff', soft:'#9bc8ed'},
     {a:'#a855f7', b:'#f05bb5', glow:'rgba(168,85,247,.32)', bg:['#180725','#351044','#10091c'], tint:'rgba(168,85,247,.14)', text:'#fff2ff', muted:'#efcfff', soft:'#d5a9e8'},
@@ -190,10 +190,7 @@
     dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
   }
   setColors(0);
-  const themeTimer = setInterval(() => {
-    colorIndex = (colorIndex + 1) % colors.length;
-    setColors(colorIndex);
-  }, 3000);
+  // Keep the reference design's pink theme steady; no automatic color cycling.
 
   // Create a request-to-join Telegram invite; Meta attribution is attached only with consent.
   function readCookie(name) {
