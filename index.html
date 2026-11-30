@@ -63,8 +63,8 @@
   .verify strong { display:block;font-size:14px; }
   .verify small { display:block;color:var(--mutedText);font-size:11px;margin-top:3px; }
   .join { display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border-radius:15px;
-    border:1px solid color-mix(in srgb,var(--accent) 75%,#fff);font-size:14px;font-weight:900;letter-spacing:1.1px;
-    color:var(--pageText);text-decoration:none;background:linear-gradient(100deg,var(--joinAccent,var(--accent)),var(--joinAccent2,var(--accent2)));box-shadow:0 8px 25px var(--joinGlow,var(--glow));
+    border:1px solid color-mix(in srgb,var(--joinAccent,var(--accent)) 75%,#fff);font-size:14px;font-weight:900;letter-spacing:1.1px;
+    color:var(--joinText,var(--pageText));text-decoration:none;background:linear-gradient(100deg,var(--joinAccent,var(--accent)),var(--joinAccent2,var(--accent2)));box-shadow:0 8px 25px var(--joinGlow,var(--glow));
     transition:opacity .25s,filter .25s,transform .25s,background 1s,box-shadow 1s; }
   .join.locked { opacity:.38;filter:grayscale(.55);pointer-events:none;box-shadow:none; }
   .join:not(.locked):hover { transform:translateY(-2px);filter:brightness(1.1); }
@@ -213,9 +213,17 @@
   function setColors(index) {
     const c = colors[index];
     const root = document.documentElement;
-    root.style.setProperty('--joinAccent', c.a);
-    root.style.setProperty('--joinAccent2', c.b);
-    root.style.setProperty('--joinGlow', c.glow);
+    const buttonColors = [
+      {a:'#ffffff', b:'#f3f4f6', glow:'rgba(255,255,255,.28)', text:'#241b24'},
+      {a:'#20d978', b:'#8de34f', glow:'rgba(32,217,120,.30)', text:'#102016'},
+      {a:'#258bff', b:'#27e0e7', glow:'rgba(37,139,255,.32)', text:'#ffffff'},
+      {a:'#a855f7', b:'#f05bb5', glow:'rgba(168,85,247,.32)', text:'#ffffff'}
+    ];
+    const buttonColor = buttonColors[index];
+    root.style.setProperty('--joinAccent', buttonColor.a);
+    root.style.setProperty('--joinAccent2', buttonColor.b);
+    root.style.setProperty('--joinGlow', buttonColor.glow);
+    root.style.setProperty('--joinText', buttonColor.text);
     root.style.setProperty('--accent', c.a);
     root.style.setProperty('--accent2', c.b);
     root.style.setProperty('--glow', c.glow);
