@@ -13,8 +13,10 @@
     font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; color:var(--pageText);
     background-color:var(--bg1);
     background-image:linear-gradient(135deg,var(--bg1) 0%,var(--bg2) 50%,var(--bg3) 100%);
-    background-size:200% 200%; animation:bgShift 5s ease-in-out infinite alternate;
+    background-attachment:fixed; background-size:100% 100%; animation:none;
     transition:background-color 1s ease;
+  }
+  html { min-height:100%; background-color:var(--bg1); }
   }
   @keyframes bgShift { from {background-position:0% 0%;} to {background-position:100% 100%;} }
   .card {
@@ -227,6 +229,10 @@
     root.style.setProperty('--bg1', c.bg[0]);
     root.style.setProperty('--bg2', c.bg[1]);
     root.style.setProperty('--bg3', c.bg[2]);
+    // Apply the palette directly to the full page background for reliable mobile repainting.
+    root.style.backgroundColor = c.bg[0];
+    document.body.style.backgroundColor = c.bg[0];
+    document.body.style.backgroundImage = 'linear-gradient(135deg,' + c.bg[0] + ' 0%,' + c.bg[1] + ' 50%,' + c.bg[2] + ' 100%)';
     root.style.setProperty('--cardTint', c.tint);
     root.style.setProperty('--pageText', c.text);
     root.style.setProperty('--mutedText', c.muted);
