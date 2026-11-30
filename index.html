@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#fff5f9">
+<meta name="theme-color" content="#090d1b">
 <title>CANDY IS LIVE</title>
 <style>
   :root { --accent:#f04491; --accent2:#ff75b7; --glow:rgba(240,68,145,.22); --bg1:#fff7fb; --bg2:#fff0f6; --bg3:#fffafd; --cardTint:rgba(255,255,255,.82); --pageText:#21131c; --mutedText:#75616e; --softText:#9a8491; }
@@ -99,6 +99,29 @@
   .disclaimer strong { color:#4a3742; }
   .copyright { margin:24px 0 12px;color:#a18a98;font:800 11px ui-monospace,monospace;letter-spacing:1.5px; }
   @media(max-width:480px) { .page-shell{width:100%;} .card{padding:48px 24px 32px;} .logo{width:150px;height:150px;margin-bottom:34px;} .sub{font-size:16px;} .site-footer{padding-top:28px;} .footer-links{gap:7px;} .footer-links a{padding:10px 14px;} }
+
+  /* Restore the earlier dark blue/black landing-page appearance */
+  :root { --accent:#ff3b55; --accent2:#ff7a45; --glow:rgba(255,59,85,.32); --bg1:#070a14; --bg2:#101a33; --bg3:#080d1b; --cardTint:rgba(255,255,255,.10); --pageText:#fff7fb; --mutedText:#d7c6d1; --softText:#b9a9ba; }
+  body { padding:22px; color:var(--pageText); background-color:var(--bg1); background-image:radial-gradient(ellipse at 12% 18%,color-mix(in srgb,var(--accent) 82%,transparent),transparent 66%),radial-gradient(ellipse at 88% 82%,color-mix(in srgb,var(--accent2) 72%,transparent),transparent 68%),linear-gradient(145deg,var(--bg1),var(--bg2) 52%,var(--bg3)); background-size:160% 160%; animation:bgShift 12s ease-in-out infinite alternate; }
+  .page-shell { width:min(100%,420px); margin:auto; }
+  .card { width:100%; padding:34px 25px 26px; border:1px solid color-mix(in srgb,var(--accent) 45%,#ffffff22); border-radius:28px; background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 28%,#111827),color-mix(in srgb,var(--accent2) 22%,#111827) 58%,var(--cardTint)); box-shadow:0 22px 75px #0008,0 0 38px var(--glow),inset 0 1px 0 #ffffff20; backdrop-filter:blur(18px); }
+  .card:before { content:"";position:absolute;inset:-2px auto auto -30%;width:160%;height:2px;background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),transparent);filter:drop-shadow(0 0 9px var(--accent));animation:scan 5s linear infinite; }
+  .logo { width:112px;height:112px;margin:0 auto 18px;border-radius:50%;border:3px solid #ffd84d;background:radial-gradient(circle at 35% 25%,#fff4b0 0%,#ffd84d 38%,#b87500 78%,#fff0a3 100%);box-shadow:0 0 0 3px rgba(255,215,70,.24),0 0 30px rgba(255,190,35,.65); }
+  .logo:after { display:none; }
+  .eyebrow { color:var(--mutedText); }
+  h1 { font-family:Inter,system-ui,sans-serif;font-size:clamp(27px,7vw,35px);letter-spacing:1.3px;margin:12px 0 8px;font-weight:900;color:var(--pageText); }
+  .titleGlow { color:var(--pageText);text-shadow:0 0 18px var(--glow); }
+  .sub { color:var(--mutedText);font-size:14px;line-height:1.5;margin:0 0 26px; }
+  .join { min-height:56px;padding:0 18px;border-radius:15px;border:1px solid color-mix(in srgb,var(--accent) 75%,#fff);font-size:14px;letter-spacing:1.1px;color:var(--pageText);background:linear-gradient(100deg,var(--accent),var(--accent2));box-shadow:0 8px 25px var(--glow); }
+  .activity-line,.status-line { color:var(--mutedText); }
+  .brand-row { color:var(--pageText); }
+  .brand-row small { color:var(--mutedText); }
+  .social-row a,.footer-links a { background:#070b16aa;color:var(--pageText);border-color:#ffffff30; }
+  .disclaimer { border-color:#ffffff20;color:var(--softText); }
+  .disclaimer strong,.copyright { color:var(--mutedText); }
+  .site-footer { color:var(--softText); }
+  @media(max-width:480px) { .page-shell{width:100%;} .card{padding:34px 25px 26px;} .logo{margin-bottom:18px;} .sub{font-size:14px;} }
+
 </style>
 
 
