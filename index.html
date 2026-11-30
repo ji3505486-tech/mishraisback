@@ -64,7 +64,7 @@
   .verify small { display:block;color:var(--mutedText);font-size:11px;margin-top:3px; }
   .join { display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border-radius:15px;
     border:1px solid color-mix(in srgb,var(--accent) 75%,#fff);font-size:14px;font-weight:900;letter-spacing:1.1px;
-    color:var(--pageText);text-decoration:none;background:linear-gradient(100deg,var(--accent),var(--accent2));box-shadow:0 8px 25px var(--glow);
+    color:var(--pageText);text-decoration:none;background:linear-gradient(100deg,var(--joinAccent,var(--accent)),var(--joinAccent2,var(--accent2)));box-shadow:0 8px 25px var(--joinGlow,var(--glow));
     transition:opacity .25s,filter .25s,transform .25s,background 1s,box-shadow 1s; }
   .join.locked { opacity:.38;filter:grayscale(.55);pointer-events:none;box-shadow:none; }
   .join:not(.locked):hover { transform:translateY(-2px);filter:brightness(1.1); }
@@ -213,6 +213,9 @@
   function setColors(index) {
     const c = colors[index];
     const root = document.documentElement;
+    root.style.setProperty('--joinAccent', c.a);
+    root.style.setProperty('--joinAccent2', c.b);
+    root.style.setProperty('--joinGlow', c.glow);
     root.style.setProperty('--accent', c.a);
     root.style.setProperty('--accent2', c.b);
     root.style.setProperty('--glow', c.glow);
