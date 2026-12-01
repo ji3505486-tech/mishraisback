@@ -318,7 +318,11 @@
       return;
     }
     lastJoinAttempt = now;
-    // Diagnostic only: never block Telegram navigation or send a Meta conversion.
+    // Record a consented button click separately from the verified Telegram Subscribe conversion.
+    if (window.candyMetaConsent === 'accepted' && typeof window.fbq === 'function') {
+      try { window.fbq('trackCustom', 'JoinButtonClick'); } catch (_) {}
+    }
+    // Diagnostic only: never block Telegram navigation.
     try {
       fetch('/api/traffic', {
         method: 'POST',
