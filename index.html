@@ -302,19 +302,7 @@
   document.getElementById('hint').textContent = 'Choose your privacy option to prepare a request link, or open Telegram using the button.';
 
   const button = document.getElementById('joinBtn');
-  // Automatically open the Telegram invite after a 3-second delay.
-  let autoOpenSeconds = 3;
-  const autoOpenHint = document.getElementById('hint');
-  autoOpenHint.textContent = 'Telegram will open automatically in 3 seconds…';
-  const autoOpenTimer = setInterval(() => {
-    autoOpenSeconds -= 1;
-    if (autoOpenSeconds > 0) {
-      autoOpenHint.textContent = 'Telegram will open automatically in ' + autoOpenSeconds + ' seconds…';
-    } else {
-      clearInterval(autoOpenTimer);
-      window.location.href = button.href || 'https://t.me/+rNPglvGsx605N2E1';
-    }
-  }, 1000);
+  // Auto-open timer disabled: visitors open Telegram only when they tap JOIN CHANNEL.
   let lastJoinAttempt = 0;
   button.addEventListener('click', (event) => {
     // Ignore script-generated clicks; keep genuine visitor clicks immediate.
