@@ -35,6 +35,37 @@ module.exports = async function handler(req, res) {
     return j.result;
   }
 
+  async function sendMetaSubscribe(attribution, updateId) {
+    const accessToken = process.env.META_CAPI_ACCESS_TOKEN;
+    const pixelId = process.env.META_PIXEL_ID;
+    if (!accessToken || !pixelId || !attribution || attribution.consent !== true) return;
+    const userData = {};
+    if (typeof attribution.fbp === "string" && attribution.fbp.startsWith("fb.")) userData.fbp = attribution.fbp;
+    if (typeof attribution.fbc === "string" && attribution.fbc.startsWith("fb.")) userData.fbc = attribution.fbc;
+    if (typeof attribution.client_user_agent === "string" && attribution.client_user_agent) {
+      userData.client_user_agent = attribution.client_user_agent.slice(0, 1000);
+    }
+    if (!userData.fbp && !userData.fbc && !userData.client_user_agent) return;
+    const payload = { data: [{
+      event_name: "Subscribe",
+      event_time: Math.floor(Date.now() / 1000),
+      event_id: "telegram_join_" + String(updateId),
+      action_source: "website",
+      event_source_url: "https://candy-is-live-1.vercel.app/",
+      user_data: userData
+    }] };
+    if (process.env.META_TEST_EVENT_CODE) payload.test_event_code = process.env.META_TEST_EVENT_CODE;
+    const response = await fetch("https://graph.facebook.com/v22.0/" +
+      encodeURIComponent(pixelId) + "/events?access_token=" + encodeURIComponent(accessToken), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    if (!response.ok) throw new Error("Meta CAPI request failed");
+    const result = await response.json();
+    if (result.error) throw new Error("Meta CAPI rejected event");
+  }
+
   const memberStatus = (m) => {
     if (!m) return false;
     if (m.status === "creator" || m.status === "administrator" || m.status === "member") return true;
@@ -69,6 +100,20 @@ module.exports = async function handler(req, res) {
     }
 
     if (kind) {
+      if (kind === "accepted_joins" && update.chat_member && update.chat_member.invite_link &&
+          update.chat_member.invite_link.invite_link) {
+        const inviteUrl = update.chat_member.invite_link.invite_link;
+        const attributionKey = "tg:v2:invite:" + crypto.createHash("sha256").update(inviteUrl).digest("hex");
+        const rawAttribution = await redis(["GET", attributionKey]);
+        if (rawAttribution) {
+          try {
+            const attribution = JSON.parse(rawAttribution);
+            if (attribution && attribution.consent === true) {
+              try { await sendMetaSubscribe(attribution, updateId); } catch (_) {}
+            }
+          } catch (_) {}
+        }
+      }
       await redis(["INCR", prefix + kind]);
       await redis(["EXPIRE", prefix + kind, "7776000"]);
       await redis(["INCR", "tg:total:" + kind]);
