@@ -37,7 +37,8 @@ module.exports = async function handler(req, res) {
 
   async function sendMetaSubscribe(attribution, updateId) {
     const accessToken = process.env.META_CAPI_ACCESS_TOKEN;
-    const pixelId = process.env.META_PIXEL_ID;
+    // Keep server-side CAPI events on the same dataset used by the browser Pixel.
+    const pixelId = "2668901020277467";
     if (!accessToken || !pixelId || !attribution || attribution.consent !== true) {
       console.info("[meta-capi] skipped: missing config or consent");
       return;
