@@ -38,14 +38,20 @@ module.exports = async function handler(req, res) {
   async function sendMetaSubscribe(attribution, updateId) {
     const accessToken = process.env.META_CAPI_ACCESS_TOKEN;
     const pixelId = process.env.META_PIXEL_ID;
-    if (!accessToken || !pixelId || !attribution || attribution.consent !== true) return;
+    if (!accessToken || !pixelId || !attribution || attribution.consent !== true) {
+      console.info("[meta-capi] skipped: missing config or consent");
+      return;
+    }
     const userData = {};
     if (typeof attribution.fbp === "string" && attribution.fbp.startsWith("fb.")) userData.fbp = attribution.fbp;
     if (typeof attribution.fbc === "string" && attribution.fbc.startsWith("fb.")) userData.fbc = attribution.fbc;
     if (typeof attribution.client_user_agent === "string" && attribution.client_user_agent) {
       userData.client_user_agent = attribution.client_user_agent.slice(0, 1000);
     }
-    if (!userData.fbp && !userData.fbc && !userData.client_user_agent) return;
+    if (!userData.fbp && !userData.fbc && !userData.client_user_agent) {
+      console.info("[meta-capi] skipped: no permitted matching fields");
+      return;
+    }
     const payload = { data: [{
       event_name: "Subscribe",
       event_time: Math.floor(Date.now() / 1000),
@@ -61,9 +67,21 @@ module.exports = async function handler(req, res) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
     });
-    if (!response.ok) throw new Error("Meta CAPI request failed");
     const result = await response.json();
-    if (result.error) throw new Error("Meta CAPI rejected event");
+    if (!response.ok || result.error) {
+      console.error("[meta-capi] Meta rejected event", {
+        httpStatus: response.status,
+        errorType: result.error && result.error.type,
+        errorCode: result.error && result.error.code,
+        errorSubcode: result.error && result.error.error_subcode,
+        errorMessage: result.error && result.error.message
+      });
+      throw new Error("Meta CAPI rejected event");
+    }
+    console.info("[meta-capi] Subscribe accepted", {
+      eventsReceived: result.events_received,
+      fbtraceId: result.fbtrace_id
+    });
   }
 
   const memberStatus = (m) => {
@@ -106,13 +124,22 @@ module.exports = async function handler(req, res) {
         const attributionKey = "tg:v2:invite:" + crypto.createHash("sha256").update(inviteUrl).digest("hex");
         const rawAttribution = await redis(["GET", attributionKey]);
         if (rawAttribution) {
+          console.info("[meta-capi] matched Telegram invite attribution");
           try {
             const attribution = JSON.parse(rawAttribution);
             if (attribution && attribution.consent === true) {
-              try { await sendMetaSubscribe(attribution, updateId); } catch (_) {}
+              try {
+                await sendMetaSubscribe(attribution, updateId);
+              } catch (error) {
+                console.error("[meta-capi] send failed", { message: String(error && error.message || "unknown") });
+              }
             }
           } catch (_) {}
+        } else {
+          console.info("[meta-capi] no attribution found for approved invite");
         }
+      } else if (kind === "accepted_joins") {
+        console.info("[meta-capi] accepted join has no invite link in webhook update");
       }
       await redis(["INCR", prefix + kind]);
       await redis(["EXPIRE", prefix + kind, "7776000"]);
