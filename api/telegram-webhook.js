@@ -7,7 +7,7 @@ module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   if (req.method !== "POST") return res.status(405).json({ ok: false, error: "Method not allowed" });
 
-  const secret = process.env.TELEGRAM_WEBHOOK_SECRET;
+  const secret = process.env.TELEGRAM_WEBHOOK_SECRET_V2 || process.env.TELEGRAM_WEBHOOK_SECRET;
   const supplied = String(req.headers["x-telegram-bot-api-secret-token"] || "");
   if (!secret || supplied.length !== secret.length ||
       !crypto.timingSafeEqual(Buffer.from(supplied), Buffer.from(secret))) {
@@ -37,8 +37,10 @@ module.exports = async function handler(req, res) {
 
   async function sendMetaSubscribe(attribution, updateId) {
     const accessToken = process.env.META_CAPI_ACCESS_TOKEN;
-    // Keep server-side CAPI events on the same dataset used by the browser Pixel.
-    const pixelId = "2370631173702802";
+    // Use the configured dataset ID so browser and server events share the same dataset.
+    const pixelId = process.env.META_PIXEL_ID || "2370631173702802";
+    const mode = process.env.META_CAPI_MODE || "test";
+    const testCode = process.env.META_TEST_EVENT_CODE || "";
     if (!accessToken || !pixelId || !attribution || attribution.consent !== true) {
       console.info("[meta-capi] skipped: missing config or consent");
       return;
@@ -61,7 +63,7 @@ module.exports = async function handler(req, res) {
       event_source_url: "https://candy-is-live-1.vercel.app/",
       user_data: userData
     }] };
-    if (process.env.META_TEST_EVENT_CODE) payload.test_event_code = process.env.META_TEST_EVENT_CODE;
+    if (mode === "test" && testCode) payload.test_event_code = testCode;
     const response = await fetch("https://graph.facebook.com/v22.0/" +
       encodeURIComponent(pixelId) + "/events?access_token=" + encodeURIComponent(accessToken), {
       method: "POST",
