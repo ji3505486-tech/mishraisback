@@ -24,7 +24,9 @@ module.exports = async function handler(req, res) {
   const fbp = consent ? cleanCookie(body.fbp, "fb.") : "";
   const fbc = consent ? cleanCookie(body.fbc, "fb.") : "";
   const clientUserAgent = consent ? String(req.headers["user-agent"] || "").slice(0, 1000) : "";
-  const attribution = { fbp, fbc, client_user_agent: clientUserAgent, consent, created_at: Date.now() };
+  const forwardedFor = String(req.headers["x-forwarded-for"] || "");
+  const clientIpAddress = consent ? String(forwardedFor.split(",")[0] || req.headers["x-real-ip"] || "").trim().slice(0, 64) : "";
+  const attribution = { fbp, fbc, client_user_agent: clientUserAgent, client_ip_address: clientIpAddress, consent, created_at: Date.now() };
   const inviteName = "web-" + crypto.randomBytes(6).toString("hex");
 
   async function redis(parts) {
