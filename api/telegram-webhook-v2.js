@@ -75,7 +75,7 @@ module.exports = async function handler(req, res) {
         const raw = await redis(["GET", inviteKey]);
         let attribution = null;
         try { attribution = raw ? JSON.parse(raw) : null; } catch (_) {}
-        if (attribution && attribution.consent === true && (attribution.fbp || attribution.fbc)) {
+        if (attribution && attribution.consent === true && (attribution.fbp || attribution.fbc || attribution.client_ip_address)) {
           const capiKey = "tg:v2:capi:" + update.update_id;
           const alreadySent = await redis(["GET", capiKey]);
           if (alreadySent === "1") {
@@ -85,6 +85,7 @@ module.exports = async function handler(req, res) {
             if (attribution.fbp) userData.fbp = attribution.fbp;
             if (attribution.fbc) userData.fbc = attribution.fbc;
             if (attribution.client_user_agent) userData.client_user_agent = attribution.client_user_agent;
+            if (attribution.client_ip_address) userData.client_ip_address = attribution.client_ip_address;
             const mode = process.env.META_CAPI_MODE || "";
             const testCode = process.env.META_TEST_EVENT_CODE || "";
             if (mode !== "test" && mode !== "live") {
