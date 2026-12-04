@@ -136,7 +136,7 @@
 <button class="privacy-settings-floating" id="privacySettingsFloating" type="button">Privacy settings</button>
 
 <section class="privacy-consent" id="privacyConsent" role="dialog" aria-label="Privacy and tracking choices" aria-live="polite" hidden>
-  <p><strong>Privacy choices:</strong> Essential site functions and short-lived click diagnostics run to operate this page. With your permission, Meta Pixel will measure page visits and ad performance. Choose Accept to enable Meta Pixel or Reject to keep it off.</p>
+  <p><strong>Privacy choices:</strong> Essential site functions and short-lived click diagnostics run to operate this page. With your permission, Meta may receive browser and connection information (such as cookies, IP address and browser details) to measure visits and ad performance. Choose Accept to enable optional Meta tracking or Reject to keep it off.</p>
   <div class="privacy-actions">
     <button class="privacy-accept" id="acceptTracking" type="button">Accept optional tracking</button>
     <button class="privacy-reject" id="rejectTracking" type="button">Reject optional tracking</button>
@@ -163,7 +163,7 @@
 
   // Meta Pixel is disabled until the visitor makes an explicit choice.
   const consentPanel = document.getElementById('privacyConsent');
-  const consentKey = 'candy_meta_consent_v1';
+  const consentKey = 'candy_meta_consent_v2';
   let uniqueInvitePromise = null;
   function setTrackingConsent(choice) {
     window.candyMetaConsent = choice;
