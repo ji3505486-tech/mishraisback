@@ -229,6 +229,8 @@ fbq('track', 'PageView');
       return;
     }
     lastJoinAttempt = now;
+    // Track genuine JOIN CHANNEL clicks with Meta Pixel only; CAPI remains disabled.
+    try { if (typeof window.fbq === 'function') window.fbq('trackCustom', 'JoinButtonClick'); } catch (_) {}
     // Diagnostic only: never block Telegram navigation.
     try {
       fetch('/api/traffic', {
