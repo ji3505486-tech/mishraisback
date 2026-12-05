@@ -229,8 +229,6 @@ fbq('track', 'PageView');
       return;
     }
     lastJoinAttempt = now;
-    // Browser Pixel click event only; no server-side CAPI event is sent.
-    try { if (typeof window.fbq === 'function') window.fbq('trackCustom', 'JoinButtonClick'); } catch (_) {}
     // Diagnostic only: never block Telegram navigation.
     try {
       fetch('/api/traffic', {
