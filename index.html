@@ -79,7 +79,13 @@
 
 
 
-<!-- Meta Pixel disabled. -->
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1813886706560362');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1813886706560362&ev=PageView&noscript=1"/></noscript>
 
 </head>
 <body>
@@ -108,7 +114,7 @@
 
 <script>
 
-  // Meta tracking disabled.
+  // Meta Pixel browser tracking is enabled; Conversions API remains disabled.
   window.candyMetaConsent = 'rejected';
   let uniqueInvitePromise = null;
   prepareUniqueTelegramInvite();
@@ -223,6 +229,8 @@
       return;
     }
     lastJoinAttempt = now;
+    // Browser Pixel click event only; no server-side CAPI event is sent.
+    try { if (typeof window.fbq === 'function') window.fbq('trackCustom', 'JoinButtonClick'); } catch (_) {}
     // Diagnostic only: never block Telegram navigation.
     try {
       fetch('/api/traffic', {
