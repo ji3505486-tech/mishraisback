@@ -79,22 +79,7 @@
 
 
 
-<!-- Meta Pixel is loaded only after optional tracking consent. -->
-<script>
-  window.loadCandyMetaPixel = function () {
-    if (window.candyMetaPixelLoaded || window.candyMetaConsent !== "accepted") return;
-    window.candyMetaPixelLoaded = true;
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
-    s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
-    (window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '1813886706560362');
-    fbq('track', 'PageView');
-  };
-</script>
+<!-- Meta Pixel disabled. -->
 
 </head>
 <body>
@@ -120,35 +105,13 @@
 
 
 
-<script>
-  window.loadCandyMetaPixel = function () {
-    if (window.candyMetaPixelLoaded || window.candyMetaConsent !== "accepted") return;
-    window.candyMetaPixelLoaded = true;
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
-    s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
-    (window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '1813886706560362');
-    fbq('track', 'PageView');
-  };
-</script>
+
 <script>
 
-  // No privacy popup: optional Meta tracking stays off unless the visitor previously accepted it.
-  const consentKey = 'candy_meta_consent_v2';
-  let savedConsent = null;
-  try { savedConsent = localStorage.getItem(consentKey); } catch (_) {}
-  window.candyMetaConsent = savedConsent === 'accepted' ? 'accepted' : 'rejected';
+  // Meta tracking disabled.
+  window.candyMetaConsent = 'rejected';
   let uniqueInvitePromise = null;
-  if (window.candyMetaConsent === 'accepted') {
-    window.loadCandyMetaPixel();
-    prepareUniqueTelegramInviteAfterPixel();
-  } else {
-    prepareUniqueTelegramInvite();
-  }
+  prepareUniqueTelegramInvite();
 
   const colors = [
     {a:'#f04491', b:'#ff75b7', glow:'rgba(240,68,145,.28)', bg:['#f49ac5','#e978ad','#f6a8cc'], tint:'rgba(22,12,28,.48)', text:'#fff7fb', muted:'#e4cbd9', soft:'#c9adbf'},
@@ -208,14 +171,6 @@
     const part = document.cookie.split('; ').find((x) => x.startsWith(name + '='));
     return part ? decodeURIComponent(part.slice(name.length + 1)) : '';
   }
-  async function prepareUniqueTelegramInviteAfterPixel() {
-    // Give Meta Pixel time to write its browser attribution cookies after consent.
-    const started = Date.now();
-    while (Date.now() - started < 2500 && !readCookie('_fbp') && !readCookie('_fbc')) {
-      await new Promise((resolve) => setTimeout(resolve, 250));
-    }
-    return prepareUniqueTelegramInvite();
-  }
   function prepareUniqueTelegramInvite() {
     if (uniqueInvitePromise) return uniqueInvitePromise;
     uniqueInvitePromise = fetch('/api/telegram-invite', {
@@ -268,10 +223,6 @@
       return;
     }
     lastJoinAttempt = now;
-    // Record a consented button click separately from the verified Telegram Subscribe conversion.
-    if (window.candyMetaConsent === 'accepted' && typeof window.fbq === 'function') {
-      try { window.fbq('trackCustom', 'JoinButtonClick'); } catch (_) {}
-    }
     // Diagnostic only: never block Telegram navigation.
     try {
       fetch('/api/traffic', {
