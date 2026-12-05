@@ -74,21 +74,6 @@
   .dot.active { opacity:1;transform:scale(1.25); }
   @media (prefers-reduced-motion:reduce) { *,*:before {animation:none!important;transition:none!important;} }
 
-  .privacy-consent { position:fixed;z-index:9999;left:16px;right:16px;bottom:16px;margin:auto;max-width:680px;
-    padding:14px 16px;border:1px solid #ffffff35;border-radius:14px;background:#101522f2;color:#f7f8fc;
-    box-shadow:0 12px 40px #0009;text-align:left;font-size:12px;line-height:1.5;backdrop-filter:blur(12px); }
-  .privacy-consent[hidden] { display:none!important; }
-  .privacy-consent:not([hidden]) { display:block; }
-  .privacy-consent p { margin:0 0 10px;color:#e7eaf2; }
-  .privacy-consent a { color:#a9d7ff;text-decoration:underline; }
-  .privacy-actions { display:flex;gap:8px;flex-wrap:wrap; }
-  .privacy-actions button { border:1px solid #ffffff55;border-radius:9px;padding:9px 13px;font-weight:750;cursor:pointer; }
-  .privacy-accept { background:#eaf2ff;color:#111827; }
-  .privacy-reject { background:transparent;color:#fff; }
-  @media (max-width:480px) { .privacy-consent {left:10px;right:10px;bottom:10px;padding:12px;} .privacy-actions button {flex:1;} }
-  .privacy-settings-button { margin-top:10px;padding:6px 10px;border:1px solid #ffffff45;border-radius:8px;background:#ffffff12;color:var(--mutedText);font:inherit;font-size:10px;cursor:pointer; }
-  .privacy-settings-floating { position:fixed;z-index:9998;right:16px;bottom:16px;padding:10px 13px;border:1px solid #ffffff66;border-radius:999px;background:#101522f2;color:#fff;font:700 12px Inter,system-ui,sans-serif;box-shadow:0 6px 24px #0009;cursor:pointer; }
-
 </style>
 
 
@@ -130,18 +115,9 @@
     <span class="dot" style="--c:#27a8ff"></span>
     <span class="dot" style="--c:#b66bff"></span>
   </div>
-  <div class="footer">🔒 <b>Official community link</b><br>Secure link • Opens Telegram<br><button class="privacy-settings-button" id="privacySettings" type="button">Privacy choices</button></div>
+  <div class="footer">🔒 <b>Official community link</b><br>Secure link • Opens Telegram<br></div>
 </main>
 
-<button class="privacy-settings-floating" id="privacySettingsFloating" type="button">Privacy settings</button>
-
-<section class="privacy-consent" id="privacyConsent" role="dialog" aria-label="Privacy and tracking choices" aria-live="polite" hidden>
-  <p><strong>Privacy choices:</strong> Essential site functions and short-lived click diagnostics run to operate this page. With your permission, Meta may receive browser and connection information (such as cookies, IP address and browser details) to measure visits and ad performance. Choose Accept to enable optional Meta tracking or Reject to keep it off.</p>
-  <div class="privacy-actions">
-    <button class="privacy-accept" id="acceptTracking" type="button">Accept optional tracking</button>
-    <button class="privacy-reject" id="rejectTracking" type="button">Reject optional tracking</button>
-  </div>
-</section>
 
 
 <script>
@@ -161,44 +137,18 @@
 </script>
 <script>
 
-  // Meta Pixel is disabled until the visitor makes an explicit choice.
-  const consentPanel = document.getElementById('privacyConsent');
+  // No privacy popup: optional Meta tracking stays off unless the visitor previously accepted it.
   const consentKey = 'candy_meta_consent_v2';
-  let uniqueInvitePromise = null;
-  function setTrackingConsent(choice) {
-    window.candyMetaConsent = choice;
-    try { localStorage.setItem(consentKey, choice); } catch (_) {}
-    consentPanel.hidden = true;
-    if (choice === 'accepted' && window.loadCandyMetaPixel) {
-      window.loadCandyMetaPixel();
-      uniqueInvitePromise = null;
-      prepareUniqueTelegramInviteAfterPixel();
-    } else {
-      uniqueInvitePromise = null;
-      prepareUniqueTelegramInvite();
-    }
-    if (choice === 'rejected') {
-      ['_fbp', '_fbc'].forEach((name) => {
-        document.cookie = name + '=; Max-Age=0; path=/; SameSite=Lax';
-      });
-    }
-  }
   let savedConsent = null;
   try { savedConsent = localStorage.getItem(consentKey); } catch (_) {}
-  window.candyMetaConsent = savedConsent === 'accepted' ? 'accepted' : (savedConsent === 'rejected' ? 'rejected' : null);
-  if (savedConsent === 'accepted') {
+  window.candyMetaConsent = savedConsent === 'accepted' ? 'accepted' : 'rejected';
+  let uniqueInvitePromise = null;
+  if (window.candyMetaConsent === 'accepted') {
     window.loadCandyMetaPixel();
     prepareUniqueTelegramInviteAfterPixel();
-  } else if (savedConsent === 'rejected') {
-    consentPanel.hidden = true;
-    prepareUniqueTelegramInvite();
   } else {
-    consentPanel.hidden = false;
+    prepareUniqueTelegramInvite();
   }
-  document.getElementById('acceptTracking').addEventListener('click', () => setTrackingConsent('accepted'));
-  document.getElementById('rejectTracking').addEventListener('click', () => setTrackingConsent('rejected'));
-  document.getElementById('privacySettings').addEventListener('click', () => { consentPanel.hidden = false; });
-  document.getElementById('privacySettingsFloating').addEventListener('click', () => { consentPanel.hidden = false; });
 
   const colors = [
     {a:'#f04491', b:'#ff75b7', glow:'rgba(240,68,145,.28)', bg:['#f49ac5','#e978ad','#f6a8cc'], tint:'rgba(22,12,28,.48)', text:'#fff7fb', muted:'#e4cbd9', soft:'#c9adbf'},
@@ -298,8 +248,8 @@
     return uniqueInvitePromise;
   }
 
-  // The public fallback link remains usable while the visitor chooses privacy settings.
-  document.getElementById('hint').textContent = 'Choose your privacy option to prepare a request link, or open Telegram using the button.';
+  // Telegram can be opened directly; optional Meta tracking is off by default.
+  document.getElementById('hint').textContent = 'Tap JOIN CHANNEL when you are ready to open Telegram.';
 
   const button = document.getElementById('joinBtn');
   // Auto-open timer disabled: visitors open Telegram only when they tap JOIN CHANNEL.
