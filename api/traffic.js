@@ -30,6 +30,8 @@ module.exports = async function handler(req, res) {
   const forwarded = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim();
   const ip = forwarded || String(req.socket?.remoteAddress || "unknown");
   const userAgent = String(req.headers["user-agent"] || "").slice(0, 300);
+  // Conservative bot signature check. This is a quality signal, not proof of fraud.
+  const automatedUserAgent = /bot|crawler|spider|headless|phantom|selenium|playwright|puppeteer|curl|wget|python-requests|httpclient/i.test(userAgent);
   const fingerprint = createHash("sha256")
     .update(ip + ":" + userAgent + ":" + salt)
     .digest("hex")
@@ -48,8 +50,8 @@ module.exports = async function handler(req, res) {
       ["SET", "scbc:click:" + fingerprint, "1", "EX", "3", "NX"],
       ["INCR", rateKey],
       ["EXPIRE", rateKey, "60"],
-      ["INCR", dailyKey + (webdriver ? "suspicious" : "observed")],
-      ["EXPIRE", dailyKey + (webdriver ? "suspicious" : "observed"), "7776000"]
+      ["INCR", dailyKey + ((webdriver || automatedUserAgent) ? "suspicious" : "observed")],
+      ["EXPIRE", dailyKey + ((webdriver || automatedUserAgent) ? "suspicious" : "observed"), "7776000"]
     ];
     const response = await fetch(redisUrl.replace(/\/$/, "") + "/pipeline", {
       method: "POST",
@@ -79,11 +81,11 @@ module.exports = async function handler(req, res) {
     }
 
     const duplicate = results[0].result !== "OK";
-    const bucket = (webdriver || duplicate) ? "suspicious" : "observed";
+    const bucket = (webdriver || automatedUserAgent || duplicate) ? "suspicious" : "observed";
 
     // If the click was a duplicate but webdriver was false, move the count
     // from observed to suspicious using one additional pipeline request.
-    if (duplicate && !webdriver) {
+    if (duplicate && !webdriver && !automatedUserAgent) {
       const adjustment = await fetch(redisUrl.replace(/\/$/, "") + "/pipeline", {
         method: "POST",
         headers: {
@@ -108,8 +110,8 @@ module.exports = async function handler(req, res) {
       classification: bucket,
       duplicate,
       rateLimit: { limit: 12, windowSeconds: 60, remaining: Math.max(0, 12 - requestCount) },
-      signals: { webdriver, rapidRepeat: duplicate },
-      note: "Rate limiting protects this diagnostic endpoint only. It does not block Telegram navigation or prevent Meta ad-click charges."
+      signals: { webdriver, automatedUserAgent, rapidRepeat: duplicate },
+      note: "Suspicious traffic is flagged for review. This filter does not block legitimate Telegram navigation and cannot prevent Meta from charging for ad clicks."
     });
   } catch (_) {
     return res.status(503).json({ ok: false, error: "Traffic monitor temporarily unavailable" });
