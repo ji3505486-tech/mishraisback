@@ -11,7 +11,7 @@
     body{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(-45deg,#07111f,#25104b,#063d49,#4b173c,#102e58);background-size:500% 500%;animation:bgShift 1s ease infinite;color:#fff}
     main{width:min(100%,500px);display:grid;gap:20px}
     .bio{width:100%;padding:30px 26px;border:1px solid #ffffff25;border-radius:22px;background:#111a30e8;box-shadow:0 16px 48px #0005}
-    h1{margin:0 0 24px;text-align:center;font-size:clamp(17px,4.8vw,25px);line-height:1.3;white-space:nowrap;letter-spacing:-.4px}
+    h1{margin:0 0 24px;text-align:center;font-size:clamp(17px,4.8vw,25px);line-height:1.3;white-space:nowrap;letter-spacing:-.4px;animation:headingColor 1s linear infinite}
     .flame{display:inline-block;animation:flameColor 1s linear infinite}
     .flame:last-child{animation-delay:.5s}
     ul{list-style:none;margin:0;padding:0;display:grid;gap:16px}
@@ -28,9 +28,10 @@
     @keyframes bgShift{0%{background-position:0% 50%}25%{background-position:50% 100%}50%{background-position:100% 50%}75%{background-position:50% 0%}100%{background-position:0% 50%}}
     @keyframes buttonShift{0%{background-position:0% 50%}25%{background-position:50% 100%}50%{background-position:100% 50%}75%{background-position:50% 0%}100%{background-position:0% 50%}}
     @keyframes checkColor{0%{filter:hue-rotate(0deg)}25%{filter:hue-rotate(90deg)}50%{filter:hue-rotate(180deg)}75%{filter:hue-rotate(270deg)}100%{filter:hue-rotate(360deg)}}
+    @keyframes headingColor{0%{color:#ff4d4d}25%{color:#ffd633}50%{color:#35e6a1}75%{color:#4db8ff}100%{color:#d879ff}}
     @keyframes flameColor{0%{filter:hue-rotate(0deg)}25%{filter:hue-rotate(90deg)}50%{filter:hue-rotate(180deg)}75%{filter:hue-rotate(270deg)}100%{filter:hue-rotate(360deg)}}
     @media(max-width:360px){body{padding:14px}.bio{padding:24px 16px}h1{font-size:16px;letter-spacing:-.6px}}
-    @media(prefers-reduced-motion:reduce){body,.join,.checkmark,.flame{animation:none}body{background:#101a2b}.join{background:#17b978;transition:none}}
+    @media(prefers-reduced-motion:reduce){body,.join,.checkmark,.flame,h1{animation:none}body{background:#101a2b}.join{background:#17b978;transition:none}}
   </style>
   <!-- Meta Pixel -->
   <script>
