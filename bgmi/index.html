@@ -12,7 +12,6 @@ body{min-height:100vh;display:flex;align-items:center;justify-content:center;pad
 main{width:min(100%,538px);text-align:center}
 .panel{background:rgba(12,18,36,.88);border:1px solid rgba(255,255,255,.06);border-radius:25px;padding:32px 30px 28px;box-shadow:0 22px 65px rgba(0,0,0,.28)}
 h1,li,.join-label,.note,a.button{animation:textCycle 1s linear infinite}
-li::first-letter{animation:textCycle 1s linear infinite}
 @keyframes textCycle{
 0%,100%{color:#ffffff}
 16.66%{color:#00e5ff}
@@ -31,7 +30,7 @@ h1{font-size:clamp(17px,4vw,22px);line-height:1.25;margin:0 0 28px;font-weight:9
 80%{filter:hue-rotate(90deg) saturate(1.5)}
 }
 ul{list-style:none;text-align:left;padding:0;margin:0 auto 30px;max-width:410px}
-li{font-size:19px;line-height:1.45;margin:0 0 17px}
+li{font-size:19px;line-height:1.45;margin:0 0 17px}.tick{display:inline-block;font-weight:900;animation:textCycle 1s linear infinite;margin-right:7px}
 li:last-child{margin-bottom:0}
 .join-label{font-size:21px;font-weight:800;letter-spacing:.3px;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:10px}
 a.button{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:22px;min-height:79px;padding:18px 24px;border-radius:19px;text-decoration:none;font-size:23px;font-weight:900;letter-spacing:1.2px;background:linear-gradient(105deg,#0789ae,#4b16a2);box-shadow:0 14px 32px rgba(25,87,173,.25);transition:transform .18s,filter .18s}
@@ -45,10 +44,10 @@ a.button:hover{transform:translateY(-2px);filter:brightness(1.12)}a.button:focus
 <section class="panel" aria-label="BGMI gaming community">
 <h1>BGMI GAMING COMMUNITY</h1>
 <ul>
-<li>☑️ Daily Gaming Updates</li>
-<li>☑️ Tips &amp; Tricks</li>
-<li>☑️ Gameplay Highlights</li>
-<li>☑️ Android + iOS Support</li>
+<li><span class="tick">✓</span>Daily Gaming Updates</li>
+<li><span class="tick">✓</span>Tips &amp; Tricks</li>
+<li><span class="tick">✓</span>Gameplay Highlights</li>
+<li><span class="tick">✓</span>Android + iOS Support</li>
 </ul>
 <div class="join-label"><span class="heading-emoji">🎮</span><span>JOIN OUR GAMING COMMUNITY</span><span class="heading-emoji">🎮</span></div>
 </section>
