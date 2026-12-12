@@ -22,7 +22,14 @@ li::first-letter{animation:textCycle 1s linear infinite}
 83.33%{color:#ff3030}
 }
 h1{font-size:clamp(17px,4vw,22px);line-height:1.25;margin:0 0 28px;font-weight:900;letter-spacing:.5px;text-align:center;text-wrap:balance}
-.heading-emoji{display:inline-block;margin:0 5px}
+.heading-emoji{display:inline-block;margin:0 5px;animation:emojiCycle 1s linear infinite}
+@keyframes emojiCycle{
+0%,100%{filter:hue-rotate(0deg) saturate(1.2)}
+20%{filter:hue-rotate(150deg) saturate(1.5)}
+40%{filter:hue-rotate(220deg) saturate(1.5)}
+60%{filter:hue-rotate(280deg) saturate(1.5)}
+80%{filter:hue-rotate(90deg) saturate(1.5)}
+}
 ul{list-style:none;text-align:left;padding:0;margin:0 auto 30px;max-width:410px}
 li{font-size:19px;line-height:1.45;margin:0 0 17px}
 li:last-child{margin-bottom:0}
