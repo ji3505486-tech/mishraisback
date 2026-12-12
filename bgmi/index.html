@@ -11,14 +11,22 @@ body{min-height:100vh;display:flex;align-items:center;justify-content:center;pad
 @keyframes bgmove{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 main{width:min(100%,538px);text-align:center}
 .panel{background:rgba(12,18,36,.88);border:1px solid rgba(255,255,255,.06);border-radius:25px;padding:32px 30px 28px;box-shadow:0 22px 65px rgba(0,0,0,.28)}
+h1,li,.join-label,.note,a.button{animation:textCycle 8s linear infinite}
+@keyframes textCycle{
+0%,100%{color:#ffffff}
+20%{color:#00e5ff}
+40%{color:#a78bfa}
+60%{color:#ffcc66}
+80%{color:#7dffb3}
+}
 h1{font-size:clamp(23px,4vw,28px);margin:0 0 28px;font-weight:800;letter-spacing:.2px}
 ul{list-style:none;text-align:left;padding:0;margin:0 auto 30px;max-width:410px}
 li{font-size:19px;line-height:1.45;margin:0 0 17px}
 li:last-child{margin-bottom:0}
 .join-label{font-size:21px;font-weight:800;letter-spacing:.3px;margin-top:8px}
-a.button{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:22px;min-height:79px;padding:18px 24px;border-radius:19px;text-decoration:none;color:white;font-size:23px;font-weight:900;letter-spacing:1.2px;background:linear-gradient(105deg,#0789ae,#4b16a2);box-shadow:0 14px 32px rgba(25,87,173,.25);transition:transform .18s,filter .18s}
+a.button{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:22px;min-height:79px;padding:18px 24px;border-radius:19px;text-decoration:none;font-size:23px;font-weight:900;letter-spacing:1.2px;background:linear-gradient(105deg,#0789ae,#4b16a2);box-shadow:0 14px 32px rgba(25,87,173,.25);transition:transform .18s,filter .18s}
 a.button:hover{transform:translateY(-2px);filter:brightness(1.12)}a.button:focus-visible{outline:3px solid white;outline-offset:4px}
-.note{font-size:12px;color:#aab5d2;margin-top:16px}
+.note{font-size:12px;margin-top:16px}
 @media(max-width:480px){.panel{padding:28px 22px 25px}li{font-size:17px}a.button{min-height:68px;font-size:21px}}
 </style>
 </head>
