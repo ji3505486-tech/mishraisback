@@ -15,12 +15,12 @@
     .flame{display:inline-block;animation:flameColor 1s linear infinite}
     .flame:last-child{animation-delay:.5s}
     ul{list-style:none;margin:0;padding:0;display:grid;gap:16px}
-    li{font-size:clamp(16px,4vw,18px);line-height:1.45;color:#e9eefc}
+    li{font-size:clamp(16px,4vw,18px);line-height:1.45;color:#e9eefc;animation:textColor 1s linear infinite}
     .checkmark{display:inline-block;filter:hue-rotate(0deg);animation:checkColor 1s linear infinite}
     li:nth-child(2) .checkmark{animation-delay:.12s}
     li:nth-child(3) .checkmark{animation-delay:.24s}
     li:nth-child(4) .checkmark{animation-delay:.36s}
-    .community{margin:26px 0 0;text-align:center;font-weight:800;font-size:clamp(16px,4vw,19px)}
+    .community{margin:26px 0 0;text-align:center;font-weight:800;font-size:clamp(16px,4vw,19px);animation:textColor 1s linear infinite}\n    .join span:not(.telegram){animation:textColor 1s linear infinite}
     .join{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:72px;padding:20px 24px;border-radius:17px;background:linear-gradient(100deg,#17c964,#00a6c7,#6d45d9,#e83e8c,#f0a52b);background-size:400% 400%;animation:buttonShift 1s ease infinite;color:#fff;text-decoration:none;font-size:21px;font-weight:900;letter-spacing:1.5px;box-shadow:0 12px 38px #00a6c755;transition:transform .2s,filter .2s}
     .join:hover{transform:translateY(-2px);filter:brightness(1.12)}
     .join:focus-visible{outline:3px solid #72e8ff;outline-offset:4px}
@@ -28,10 +28,10 @@
     @keyframes bgShift{0%{background-position:0% 50%}25%{background-position:50% 100%}50%{background-position:100% 50%}75%{background-position:50% 0%}100%{background-position:0% 50%}}
     @keyframes buttonShift{0%{background-position:0% 50%}25%{background-position:50% 100%}50%{background-position:100% 50%}75%{background-position:50% 0%}100%{background-position:0% 50%}}
     @keyframes checkColor{0%{filter:hue-rotate(0deg)}25%{filter:hue-rotate(90deg)}50%{filter:hue-rotate(180deg)}75%{filter:hue-rotate(270deg)}100%{filter:hue-rotate(360deg)}}
-    @keyframes headingColor{0%{color:#ff4d4d}25%{color:#ffd633}50%{color:#35e6a1}75%{color:#4db8ff}100%{color:#d879ff}}
+    @keyframes textColor{0%{color:#ff4d4d}25%{color:#ffd633}50%{color:#35e6a1}75%{color:#4db8ff}100%{color:#d879ff}}\n    @keyframes headingColor{0%{color:#ff4d4d}25%{color:#ffd633}50%{color:#35e6a1}75%{color:#4db8ff}100%{color:#d879ff}}
     @keyframes flameColor{0%{filter:hue-rotate(0deg)}25%{filter:hue-rotate(90deg)}50%{filter:hue-rotate(180deg)}75%{filter:hue-rotate(270deg)}100%{filter:hue-rotate(360deg)}}
     @media(max-width:360px){body{padding:14px}.bio{padding:24px 16px}h1{font-size:16px;letter-spacing:-.6px}}
-    @media(prefers-reduced-motion:reduce){body,.join,.checkmark,.flame,h1{animation:none}body{background:#101a2b}.join{background:#17b978;transition:none}}
+    @media(prefers-reduced-motion:reduce){body,.join,.checkmark,.flame,h1,li,.community,.join span{animation:none}body{background:#101a2b}.join{background:#17b978;transition:none}}
   </style>
   <!-- Meta Pixel -->
   <script>
