@@ -4,12 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080b16">
-  <title>Join Now</title>
+  <title>BGMI Gaming Community</title>
   <style>
     *{box-sizing:border-box}
     html,body{margin:0;min-height:100%;font-family:Arial,Helvetica,sans-serif}
     body{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at top,#1d2850 0%,#0c1226 48%,#070a12 100%);color:#fff}
-    main{width:min(100%,420px);display:grid;place-items:center}
+    main{width:min(100%,440px);display:grid;gap:24px}
+    .bio{padding:26px 22px;border:1px solid #ffffff20;border-radius:20px;background:#111a30cc;box-shadow:0 16px 48px #0005}
+    h1{margin:0 0 20px;text-align:center;font-size:25px;line-height:1.25}
+    ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+    li{font-size:16px;line-height:1.4;color:#e9eefc}
+    .community{margin:22px 0 0;text-align:center;font-weight:800;font-size:17px}
     .join{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:66px;padding:18px 24px;border-radius:16px;background:linear-gradient(100deg,#20d978,#16b86d);color:#061b12;text-decoration:none;font-size:20px;font-weight:900;letter-spacing:1.5px;box-shadow:0 12px 38px #20d97855;transition:transform .2s,filter .2s}
     .join:hover{transform:translateY(-2px);filter:brightness(1.08)}
     .join:focus-visible{outline:3px solid white;outline-offset:4px}
@@ -29,6 +34,16 @@
 </head>
 <body>
   <main>
+    <section class="bio" aria-labelledby="bio-title">
+      <h1 id="bio-title">🔥 BGMI GAMING COMMUNITY 🔥</h1>
+      <ul>
+        <li>✅ Daily Gaming Updates</li>
+        <li>✅ Tips &amp; Tricks</li>
+        <li>✅ Gameplay Highlights</li>
+        <li>✅ Android + iOS Support</li>
+      </ul>
+      <p class="community">🎮 JOIN OUR GAMING COMMUNITY</p>
+    </section>
     <a class="join" id="joinNow" href="https://t.me/+upHrWYozGhplOGRl" target="_blank" rel="noopener noreferrer">
       <span class="telegram" aria-hidden="true">✈</span>
       <span>JOIN NOW</span>
