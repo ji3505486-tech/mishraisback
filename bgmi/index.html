@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10152b">
+<title>BGMI GAMING COMMUNITY</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Arial,Helvetica,sans-serif}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;color:#f7f8ff;background:linear-gradient(125deg,#062b3a 0%,#101b3a 48%,#24103e 100%);background-size:180% 180%;animation:bgmove 12s ease infinite}
+@keyframes bgmove{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+main{width:min(100%,538px);text-align:center}
+.panel{background:rgba(12,18,36,.88);border:1px solid rgba(255,255,255,.06);border-radius:25px;padding:32px 30px 28px;box-shadow:0 22px 65px rgba(0,0,0,.28)}
+h1{font-size:clamp(23px,4vw,28px);margin:0 0 28px;font-weight:800;letter-spacing:.2px}
+ul{list-style:none;text-align:left;padding:0;margin:0 auto 30px;max-width:410px}
+li{font-size:19px;line-height:1.45;margin:0 0 17px}
+li:last-child{margin-bottom:0}
+.join-label{font-size:21px;font-weight:800;letter-spacing:.3px;margin-top:8px}
+a.button{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:22px;min-height:79px;padding:18px 24px;border-radius:19px;text-decoration:none;color:white;font-size:23px;font-weight:900;letter-spacing:1.2px;background:linear-gradient(105deg,#0789ae,#4b16a2);box-shadow:0 14px 32px rgba(25,87,173,.25);transition:transform .18s,filter .18s}
+a.button:hover{transform:translateY(-2px);filter:brightness(1.12)}a.button:focus-visible{outline:3px solid white;outline-offset:4px}
+.note{font-size:12px;color:#aab5d2;margin-top:16px}
+@media(max-width:480px){.panel{padding:28px 22px 25px}li{font-size:17px}a.button{min-height:68px;font-size:21px}}
+</style>
+</head>
+<body>
+<main>
+<section class="panel" aria-label="BGMI gaming community">
+<h1>🔥 BGMI GAMING COMMUNITY 🔥</h1>
+<ul>
+<li>☑️ Daily Gaming Updates</li>
+<li>☑️ Tips &amp; Tricks</li>
+<li>☑️ Gameplay Highlights</li>
+<li>☑️ Android + iOS Support</li>
+</ul>
+<div class="join-label">🎮 JOIN OUR GAMING COMMUNITY</div>
+</section>
+<a class="button" id="joinButton" href="https://t.me/+rNPglvGsx605N2E1" rel="noopener noreferrer"><span>✈</span> JOIN NOW</a>
+<div class="note">Tap JOIN NOW to visit the community.</div>
+</main>
+<script>
+(async function(){
+  const button=document.getElementById('joinButton');
+  try{
+    const response=await fetch('/api/telegram-invite',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source:'bgmi-landing'})});
+    if(!response.ok)return;
+    const data=await response.json();
+    const url=data.inviteLink||data.invite_link||data.url;
+    if(url && /^https:\/\/t\.me\//i.test(url)) button.href=url;
+  }catch(_){}
+})();
+</script>
+</body>
+</html>
