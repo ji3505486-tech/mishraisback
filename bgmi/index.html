@@ -43,20 +43,8 @@ a.button:hover{transform:translateY(-2px);filter:brightness(1.12)}a.button:focus
 </ul>
 <div class="join-label">🎮 JOIN OUR GAMING COMMUNITY</div>
 </section>
-<a class="button" id="joinButton" href="https://t.me/+rNPglvGsx605N2E1" rel="noopener noreferrer"><span>✈</span> JOIN NOW</a>
+<a class="button" id="joinButton" href="https://t.me/+upHrWYozGhplOGRl" rel="noopener noreferrer"><span>✈</span> JOIN NOW</a>
 <div class="note">Tap JOIN NOW to visit the community.</div>
 </main>
-<script>
-(async function(){
-  const button=document.getElementById('joinButton');
-  try{
-    const response=await fetch('/api/telegram-invite',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source:'bgmi-landing'})});
-    if(!response.ok)return;
-    const data=await response.json();
-    const url=data.inviteLink||data.invite_link||data.url;
-    if(url && /^https:\/\/t\.me\//i.test(url)) button.href=url;
-  }catch(_){}
-})();
-</script>
 </body>
 </html>
