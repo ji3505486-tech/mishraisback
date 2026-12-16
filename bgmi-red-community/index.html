@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100608">
+<title>BGMI Gaming Community | Red Edition</title>
+<style>
+:root{--red:#ff2438;--red2:#b80020;--ink:#08090d;--panel:#11141b;--line:#84202e;--white:#f8f7f7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--white);font-family:Inter,Arial,Helvetica,sans-serif;background:radial-gradient(ellipse at 50% 32%,#4a111b 0%,#241018 35%,#0d1019 72%,#08090d 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(120deg,transparent 20%,rgba(255,36,56,.07) 50%,transparent 80%);animation:glow 8s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.35;transform:translateX(-3%)}to{opacity:1;transform:translateX(3%)}}
+.wrap{width:min(970px,calc(100% - 36px));margin:auto;position:relative;z-index:1;padding:30px 0 54px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font-size:clamp(22px,3vw,36px);font-weight:950;letter-spacing:1px}.brand span{color:var(--red)}
+.tag{border:1px solid #b72a3c;border-radius:30px;padding:9px 17px;color:#ffdce0;font-size:12px;letter-spacing:1px;white-space:nowrap}
+.hero{text-align:center;padding:78px 0 36px}
+.kicker{color:#ff5263;font-weight:900;letter-spacing:5px;font-size:13px;margin-bottom:20px}
+h1{font-size:clamp(48px,8vw,88px);line-height:.96;letter-spacing:-2px;margin:0 auto 24px;font-weight:1000;text-shadow:0 7px 0 #390813,0 0 32px rgba(255,36,56,.22)}
+h1 span{display:block;color:var(--red)}
+.sub{font-size:clamp(16px,2vw,20px);line-height:1.65;color:#e4dce0;max-width:680px;margin:0 auto}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:4px 0 55px}
+.feature{min-height:108px;border:1px solid #9a2638;border-radius:18px;background:rgba(12,13,19,.72);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;padding:18px 10px;box-shadow:inset 0 0 22px rgba(255,36,56,.045);font-weight:800;text-align:center}
+.symbol{font-size:25px;color:#ff334a;line-height:1}
+.join{text-align:center}
+.join a{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-width:min(520px,100%);padding:22px 28px;border-radius:50px;background:linear-gradient(110deg,#ff334a,#c90025);color:white;text-decoration:none;font-size:clamp(17px,3vw,27px);font-weight:950;letter-spacing:1px;box-shadow:0 0 0 5px rgba(255,36,56,.12),0 0 35px rgba(255,36,56,.42);transition:transform .2s,filter .2s}
+.join a:hover{transform:translateY(-3px);filter:brightness(1.12)}
+.play{font-size:24px}.note{color:#c8b9bf;font-size:13px;margin-top:17px}
+@media(max-width:700px){.wrap{padding-top:22px}.hero{padding:65px 0 30px}.features{grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:42px}.feature{min-height:100px}.tag{font-size:10px;padding:8px 10px}.brand{font-size:22px}}
+@media(max-width:390px){.top{align-items:flex-start}.tag{max-width:130px;text-align:center;white-space:normal}.kicker{letter-spacing:3px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top"><div class="brand"><span>BGMI</span> COMMUNITY</div><div class="tag">OFFICIAL GAMING HUB</div></header>
+<section class="hero">
+<div class="kicker">✦ DROP IN · TEAM UP · LEVEL UP ✦</div>
+<h1>BGMI <span>GAMING</span><span>COMMUNITY</span></h1>
+<p class="sub">Your squad starts here. Get daily gaming updates, useful tips, gameplay highlights and connect with fellow BGMI players.</p>
+</section>
+<section class="features" aria-label="Community features">
+<div class="feature"><div class="symbol">✦</div><div>Daily Gaming Updates</div></div>
+<div class="feature"><div class="symbol">♜</div><div>Tips &amp; Tricks</div></div>
+<div class="feature"><div class="symbol">▶</div><div>Gameplay Highlights</div></div>
+<div class="feature"><div class="symbol">▣</div><div>Android + iOS Support</div></div>
+</section>
+<section class="join"><a href="https://t.me/+upHrWYozGhplOGRl" target="_blank" rel="noopener noreferrer"><span class="play">➤</span> JOIN NOW ON TELEGRAM</a><p class="note">Join the community and squad up with fellow BGMI players.</p></section>
+</main>
+</body>
+</html>
