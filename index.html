@@ -94,7 +94,7 @@ fbq('track','PageView');
   <h1 class="titleGlow">CANDY IS LIVE</h1>
   <p class="sub">Join the community on Telegram</p>
 
-  <a class="join" id="joinBtn" href="https://t.me/+rNPglvGsx605N2E1" aria-disabled="false" data-invite-ready="true" target="_blank" rel="noopener noreferrer">
+  <a class="join" id="joinBtn" href="https://t.me/+IBK54ysgHlw5MDNI" aria-disabled="false" data-invite-ready="true" target="_blank" rel="noopener noreferrer">
     <span>✈</span><span>JOIN CHANNEL</span><span aria-hidden="true">→</span>
   </a>
   <p class="hint" id="hint" aria-live="polite">Tap JOIN CHANNEL when you are ready to open Telegram.</p>
@@ -114,7 +114,7 @@ fbq('track','PageView');
 
   window.candyMetaConsent = 'rejected';
   let uniqueInvitePromise = null;
-  prepareUniqueTelegramInvite();
+  // Use the original Candy channel invite link configured on the button.
 
   const colors = [
     {a:'#f04491', b:'#ff75b7', glow:'rgba(240,68,145,.28)', bg:['#f49ac5','#e978ad','#f6a8cc'], tint:'rgba(22,12,28,.48)', text:'#fff7fb', muted:'#e4cbd9', soft:'#c9adbf'},
@@ -197,7 +197,7 @@ fbq('track','PageView');
       uniqueInvitePromise = null;
       // Keep the join button usable if the per-visitor invite API is temporarily unavailable.
       const joinButton = document.getElementById('joinBtn');
-      joinButton.href = 'https://t.me/+rNPglvGsx605N2E1';
+      joinButton.href = 'https://t.me/+IBK54ysgHlw5MDNI';
       joinButton.dataset.inviteReady = 'true';
       joinButton.setAttribute('aria-disabled', 'false');
       document.getElementById('hint').textContent = 'Backup Telegram request link ready. Tap JOIN CHANNEL to continue.';
